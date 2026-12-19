@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-icoprosim.companyCheck",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting", "Sales"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://icoprosim.cz/en/docs/authentication" }],
+		"primaryDocumentation": [{ "url": "https://icoprosim.cz/en/integrations" }]
+	}
+}

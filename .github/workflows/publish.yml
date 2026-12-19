@@ -1,0 +1,49 @@
+# Publishes the package to npm with a provenance statement, as n8n requires for verified nodes since 1 May 2026.
+# Adapted from n8n-io/n8n-nodes-starter (.github/workflows/publish.yml).
+#
+# Not active here: GitHub only runs workflows from .github/workflows at the root of a repository. It starts working
+# once this folder is the root of the public repository github.com/digitooltech/n8n-nodes-icoprosim.
+#
+# One-time setup on npmjs.com, after the first publish: package settings > Publish access > Trusted Publishers >
+# GitHub Actions, owner "digitooltech", repository "n8n-nodes-icoprosim", workflow "publish.yml". No NPM_TOKEN
+# secret is needed then; set one only for the very first publish if npm requires the package to exist first.
+#
+# Release: run `npm run release` locally. It lints, builds, bumps the version, commits, tags and pushes; the tag
+# push starts this workflow.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      # Install scripts are skipped: a dev dependency of n8n-workflow (isolated-vm) compiles native code that
+      # neither lint nor build needs.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Release
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

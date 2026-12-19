@@ -1,0 +1,62 @@
+{
+	"name": "n8n-nodes-icoprosim",
+	"version": "0.1.0",
+	"description": "n8n node for Czech company checks in ARES and the VAT register: company name, address, VAT status, unreliable payers and published bank accounts",
+	"license": "MIT",
+	"homepage": "https://icoprosim.cz/en/integrations",
+	"author": {
+		"name": "Remillo Agency s.r.o.",
+		"email": "support@icoprosim.cz"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/digitooltech/n8n-nodes-icoprosim.git"
+	},
+	"bugs": {
+		"email": "support@icoprosim.cz"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"ares",
+		"czech",
+		"ico",
+		"dic",
+		"vat",
+		"company"
+	],
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"typecheck": "tsc --noEmit"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/CompanyCheckApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/CompanyCheck/CompanyCheck.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.6.4",
+		"eslint": "^9.39.4",
+		"n8n-workflow": "^3.6.2",
+		"prettier": "^3.8.3",
+		"release-it": "^21.2.0",
+		"typescript": "^5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
